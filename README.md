@@ -92,11 +92,4 @@ One `export()` call becomes several library calls, and our list of dicts becomes
 | GET `/api/me/activity` | activity feed |
 | GET `/api/me/report` | PDF reading report |
 
-## For the React frontend
-- Use a Vite proxy (`server.proxy: {"/api": "http://127.0.0.1:8000"}`): same origin, so the session cookie works with no CORS setup.
-- Use `fetch(..., {credentials: "include", headers: {"Content-Type": "application/json"}})`.
-- CSRF is disabled on the API endpoints (`csrf_exempt` in `views.endpoint`) to keep the school project simple; mention it as a known simplification.
 
-## Known simplifications (be ready to say them)
-- One copy per book. A reader notified by the Observer has the book reserved; if they never borrow it, they must leave the waiting list (or the librarian removes the entry in `/admin`).
-- No overdue handling.
