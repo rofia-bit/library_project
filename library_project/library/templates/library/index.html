@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reading Archive: library and reading tracker</title>
+<meta name="theme-color" content="#ECE8E0">
+<link rel="stylesheet" href="/static/library/app.css">
+</head>
+<body>
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div id="probe" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="brandrow">
+    <button class="lbl" id="home" type="button">Reading Archive</button>
+    <i class="bl"></i>
+    <span class="lbl">Library &amp; Tracker</span>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <span class="lbl nl who" id="who" hidden></span>
+    <button class="lbl nl" type="button" data-open="readings">My readings</button>
+    <button class="lbl nl" type="button" data-open="activity">Activity</button>
+    <button class="lbl nl" type="button" data-open="notifications">Notifications <b id="cnt" data-n="0">0</b></button>
+    <button class="lbl nl" type="button" data-open="add" id="nav-add" hidden>Add a book</button>
+    <button class="lbl nl" type="button" id="logout" hidden>Log out</button>
+    <button class="burger" type="button" data-open="menu" aria-label="Open the menu"><i></i><i></i></button>
+  </nav>
+</header>
+
+<div class="kanji kl" aria-hidden="true">読書</div>
+<div class="kanji kr" aria-hidden="true">の記録</div>
+<div class="floor" aria-hidden="true"></div>
+
+<section class="shelf" id="shelf" aria-label="Book shelf">
+  <div class="stage" id="stage"></div>
+</section>
+<p class="empty-note" id="emptynote" hidden></p>
+
+<button class="play" id="play" type="button" aria-label="Open this book"><i></i></button>
+
+<div class="cap" id="cap" aria-live="polite">
+  <div class="ln ct"></div>
+  <div class="ln cs"></div>
+  <i class="rule"></i>
+  <div class="ln cy"></div>
+</div>
+<button class="arrow l" id="prev" type="button" aria-label="Previous book"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+<button class="arrow r" id="next" type="button" aria-label="Next book"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0"/></svg></button>
+
+<div class="ruler" id="ruler" aria-hidden="true"></div>
+<footer class="foot lbl"><span>© Reading Archive. A school project.</span><span>Factory Method / Observer / Adapter</span></footer>
+
+<!-- detail sheet (grows out of the cover) -->
+<div class="sheet" id="detail" role="dialog" aria-modal="true" aria-label="Book details">
+  <button class="box lbl close" type="button" id="dclose">Close<span class="jp">閉じる</span></button>
+  <div class="brandrow"><span class="lbl">Reading Archive</span><i class="bl"></i><span class="lbl">Library &amp; Tracker</span></div>
+  <div class="dgrid"><div class="dleft" id="dleft"></div><div class="dright" id="dright"></div></div>
+</div>
+
+<!-- generic panel: sign in, readings, notifications, activity, add a book, menu -->
+<div class="sheet" id="panel" role="dialog" aria-modal="true" aria-label="Panel">
+  <button class="box lbl close" type="button" id="pclose">Close<span class="jp">閉じる</span></button>
+  <div class="brandrow"><span class="lbl">Reading Archive</span><i class="bl"></i><span class="lbl">Library &amp; Tracker</span></div>
+  <div class="pgrid"><div class="pleft" id="pleft"></div><div class="pright" id="pright"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><div class="ring"></div><div class="dt"></div><div class="lb"><span>OPEN</span><span>開く</span></div></div>
+
+<script src="/static/library/app.js"></script>
+</body>
+</html>
